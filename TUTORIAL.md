@@ -92,3 +92,7 @@ Flash your full stock firmware the official way for your brand. After that, relo
 - Screenshot errors before closing them.
 - Never run a script I have not read.
 - Stock ROM ready before first flash, always.
+
+## Tested devices
+
+Tecno Pova 6 Pro, Redmi 12 5G, Redmi 13 5G, Poco M5, Samsung Galaxy A34 5G, and many more.

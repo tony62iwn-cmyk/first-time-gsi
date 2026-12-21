@@ -47,3 +47,12 @@ Please don't redistribute without credit, as he asked in his video description.
 Maintained by Tony.
 
 Full tutorial: [TUTORIAL.md](TUTORIAL.md)
+
+## Tested devices
+
+- Tecno Pova 6 Pro
+- Redmi 12 5G
+- Redmi 13 5G
+- Poco M5
+- Samsung Galaxy A34 5G
+- and many more
