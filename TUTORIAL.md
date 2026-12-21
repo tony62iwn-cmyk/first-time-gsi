@@ -1,6 +1,6 @@
 # GSI tutorial for first-time users
 
-Written by Tony. Scripts by Martheus (@czmtheus).
+Scripts by Martheus (@czmtheus).
 
 ## 1. Understand what you are doing
 
