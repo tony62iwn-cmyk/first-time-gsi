@@ -2,6 +2,31 @@
 
 Credit: Martheus
 
+## How to check your slot
+
+3 easy ways:
+
+1. Run `0-Check-Your-Slot.bat`. It tells A, B, or No-Slot.
+2. In bootloader: `fastboot getvar current-slot`
+3. In phone terminal/Termux: `getprop ro.boot.slot_suffix` — `_a` means Slot A, `_b` means Slot B.
+
+## Which folder to choose
+
+- Result A / `_a` → `Slot-A` folder
+- Result B / `_b` → `Slot-B` folder
+- No slot / empty / error → `No-Slot` folder
+
+Never guess. Check first, then choose. Wrong folder = phone will not boot.
+
+## Everything check before flashing
+
+- Slot checked
+- Bootloader unlocked: `fastboot getvar unlocked` should say yes
+- Image matches phone: arm64, A/B or A-only
+- Image renamed to `system.img`, inside `images` folder
+- Platform-Tools files copied in script folder and slot folder
+- Backup done, stock ROM ready, battery above 60%
+
 ## What is GSI?
 
 GSI is a ready-made Android system. You flash it on your phone and your phone runs that system. Your kernel and drivers stay from stock, only system changes.
@@ -99,27 +124,3 @@ Relock bootloader only when phone is fully stock. Never relock with GSI or mixed
 
 Tecno Pova 6 Pro, Redmi 12 5G, Redmi 13 5G, Poco M5, Samsung Galaxy A34 5G, and many more.
 
-## How to check your slot
-
-3 easy ways:
-
-1. Run `0-Check-Your-Slot.bat`. It tells A, B, or No-Slot.
-2. In bootloader: `fastboot getvar current-slot`
-3. In phone terminal/Termux: `getprop ro.boot.slot_suffix` — `_a` means Slot A, `_b` means Slot B.
-
-## Which folder to choose
-
-- Result A / `_a` → `Slot-A` folder
-- Result B / `_b` → `Slot-B` folder
-- No slot / empty / error → `No-Slot` folder
-
-Never guess. Check first, then choose. Wrong folder = phone will not boot.
-
-## Everything check before flashing
-
-- Slot checked
-- Bootloader unlocked: `fastboot getvar unlocked` should say yes
-- Image matches phone: arm64, A/B or A-only
-- Image renamed to `system.img`, inside `images` folder
-- Platform-Tools files copied in script folder and slot folder
-- Backup done, stock ROM ready, battery above 60%
