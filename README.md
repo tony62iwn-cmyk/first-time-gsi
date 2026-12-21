@@ -18,13 +18,13 @@ Video: https://youtu.be/__MrQOSnkiA
 ## What you need
 
 - Windows PC
-- Platform-Tools (adb + fastboot) in the same folder as the scripts
+- Platform-Tools (adb + fastboot). Copy-paste the entire Platform-Tools folder contents into the script folder, and also into your slot folder (A / B / Legacy), so adb.exe and fastboot.exe are present everywhere the scripts run
 - USB drivers for your phone
 - Any GSI / custom ROM system image, renamed to `system.img`
 
 ## Steps
 
-1. Put `system.img` inside the `images` folder.
+1. Copy-paste entire Platform-Tools contents here and into your slot folder. Put `system.img` inside the `images` folder.
 2. Reboot phone to bootloader. Run `1st, Detect Current Slot.bat`.
 3. Open the folder for your slot (A, B, or Legacy if no slot).
 4. Run the scripts in order: 1, 2, 3, 4, 5, 6.
