@@ -7,6 +7,11 @@ Credit: Martheus
 Video: https://youtu.be/__MrQOSnkiA
 Full guide: [GUIDE.md](GUIDE.md)
 
+## Check slot
+
+Run `0-Check-Your-Slot.bat`, or `fastboot getvar current-slot`, or in Termux `getprop ro.boot.slot_suffix`.
+`_a` = Slot-A folder. `_b` = Slot-B folder. No slot = No-Slot folder. Never guess.
+
 ## First, understand this
 
 - Bootloader must be unlocked.
@@ -23,14 +28,12 @@ Full guide: [GUIDE.md](GUIDE.md)
 
 ## Steps
 
-1. Rename your image to `system.img`. Put it in the `images` folder.
-2. Open Platform-Tools folder. Select everything inside, copy it.
-3. Paste it in the script folder. Paste it again inside your slot folder. Scripts need adb and fastboot next to them, otherwise they will not work.
-4. Reboot phone to bootloader. Run `0-Check-Your-Slot.bat`.
-5. It will tell your slot. Open that folder — A, B, or No-Slot.
-6. Run scripts one by one: 1, 2, 3, 4, 5, 6.
-7. Last script opens recovery. Format data there.
-8. Reboot. First boot takes time, wait 5-10 minutes.
+1. Reboot phone to bootloader. Run `0-Check-Your-Slot.bat`. Open your slot folder — Slot-A, Slot-B, or No-Slot.
+2. Rename your image to `system.img`. Put it in the `images` folder.
+3. Open Platform-Tools folder. Select everything inside, copy it. Paste in script folder and again inside your slot folder.
+4. Run scripts one by one: 1, 2, 3, 4, 5, 6.
+5. Last script opens recovery. Format data there.
+6. Reboot. First boot takes time, wait 5-10 minutes.
 
 ## If phone does not boot
 
@@ -47,7 +50,3 @@ Most common reasons: wrong slot folder, wrong GSI type, old security patch, form
 - Samsung Galaxy A34 5G
 - and many more
 
-## Check slot
-
-Run `0-Check-Your-Slot.bat`, or `fastboot getvar current-slot`, or in Termux `getprop ro.boot.slot_suffix`.
-`_a` = Slot-A folder. `_b` = Slot-B folder. No slot = No-Slot folder. Never guess.
