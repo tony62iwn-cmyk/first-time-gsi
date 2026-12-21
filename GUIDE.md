@@ -47,11 +47,11 @@ If fastboot shows nothing, it is a driver problem. Fix driver first, then contin
 
 ## Find your slot
 
-Run `1st, Detect Current Slot.bat`.
+Run `0-Check-Your-Slot.bat`.
 
-- Slot A → open folder `if current slot is A`
-- Slot B → open folder `if current slot is B`
-- No slot → open folder `Legacy (No Slot)`
+- Slot A → open folder `Slot-A`
+- Slot B → open folder `Slot-B`
+- No slot → open folder `No-Slot`
 
 Use only your slot folder. Wrong folder means phone will not boot.
 
