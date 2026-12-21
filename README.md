@@ -45,3 +45,5 @@ Scripts: Martheus — https://www.youtube.com/@czmtheus
 Please don't redistribute without credit, as he asked in his video description.
 
 Maintained by Tony.
+
+Full tutorial: [TUTORIAL.md](TUTORIAL.md)
