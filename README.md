@@ -46,3 +46,8 @@ Most common reasons: wrong slot folder, wrong GSI type, old security patch, form
 - Poco M5
 - Samsung Galaxy A34 5G
 - and many more
+
+## Check slot
+
+Run `0-Check-Your-Slot.bat`, or `fastboot getvar current-slot`, or in Termux `getprop ro.boot.slot_suffix`.
+`_a` = Slot-A folder. `_b` = Slot-B folder. No slot = No-Slot folder. Never guess.
