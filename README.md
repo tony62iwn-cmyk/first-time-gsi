@@ -50,3 +50,4 @@ Most common reasons: wrong slot folder, wrong GSI type, old security patch, form
 - Samsung Galaxy A34 5G
 - and many more
 
+Made by Tony (Sahil).

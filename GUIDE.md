@@ -124,3 +124,4 @@ Relock bootloader only when phone is fully stock. Never relock with GSI or mixed
 
 Tecno Pova 6 Pro, Redmi 12 5G, Redmi 13 5G, Poco M5, Samsung Galaxy A34 5G, and many more.
 
+Made by Tony (Sahil).
