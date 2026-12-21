@@ -1,97 +1,99 @@
-# GSI tutorial for first-time users
+# GSI tutorial — first time
 
-Scripts by Martheus (@czmtheus).
+Credit: Martheus
 
-## 1. Understand what you are doing
+## What is GSI?
 
-A GSI is a generic Android system image. Your phone keeps its own vendor, kernel and drivers. Only the system part changes.
+GSI is a ready-made Android system. You flash it on your phone and your phone runs that system. Your kernel and drivers stay from stock, only system changes.
 
-That is why some things can break: fingerprint, VoLTE, camera, brightness, audio. It depends on how well the GSI talks to your vendor.
+So sometimes fingerprint, VoLTE or camera can break. That is normal in GSI. It depends on your phone.
 
-DSU is the safe test. It runs a guest system without replacing your ROM. If you only want to try, use DSU first.
+DSU is only for testing. This guide is permanent flashing. Phone will be wiped.
 
-This guide is for permanent flashing. It wipes your phone.
+## Before you start
 
-## 2. Check before anything
+Check these first:
 
 - Bootloader unlocked
-- Treble support (most Android 9+ phones)
-- A/B or A-only — pick the right GSI type
-- Architecture — usually arm64
-- Security patch of the GSI should not be much older than your stock ROM
 - Backup done
-- Stock ROM downloaded and ready, in case you need to go back
 - Battery above 60%
+- Stock ROM downloaded and ready
+- You know how to go back to stock
 
-If you cannot flash stock back, do not start.
+If you don't know how to flash stock, learn that first. Don't start GSI.
 
-## 3. Prepare PC
+Pick right image for your phone: arm64, A/B or A-only, whatever your phone needs. Image can be any GSI / custom ROM — Pixel, LineageOS, NothingOS, HyperOS, anything that matches.
 
-1. Download Platform-Tools from Google.
-2. Extract it. Copy-paste the entire Platform-Tools folder contents into the script folder, and again into your slot folder (A / B / Legacy). Every script needs `adb.exe` and `fastboot.exe` next to it. Do not copy only one file — copy everything.
-3. Install USB drivers for your phone.
-4. The image can be any GSI or custom ROM system image — Pixel, LineageOS, NothingOS, HyperOS, any Treble GSI that matches your phone. Whatever its original name is, rename it to `system.img` and put it in the `images` folder.
+## Prepare PC
 
-## 4. Prepare phone
+1. Download Platform-Tools from Google and extract it.
+2. Open Platform-Tools folder, select all files, copy.
+3. Paste in script folder.
+4. Paste again inside your slot folder.
 
-1. Enable Developer Options and USB debugging.
-2. Connect cable, accept the prompt on phone.
-3. Check: `adb devices` should list your phone.
-4. Reboot to bootloader: `adb reboot bootloader`
-5. Check: `fastboot devices` should list your phone.
+Why? Scripts look for adb and fastboot in same folder. If files are not there, script will say fastboot not found.
 
-If fastboot shows nothing, it is a driver problem. Fix that first.
+5. Rename your image to `system.img` and put it in `images` folder.
 
-## 5. Find your slot
+## Prepare phone
+
+1. Turn on Developer Options and USB debugging.
+2. Connect phone to PC. Allow prompt on phone.
+3. Open CMD in script folder. Type `adb devices`. Your phone should show.
+4. Type `adb reboot bootloader`.
+5. Type `fastboot devices`. Your phone should show again.
+
+If fastboot shows nothing, it is a driver problem. Fix driver first, then continue.
+
+## Find your slot
 
 Run `1st, Detect Current Slot.bat`.
 
-- Slot A → use folder `if current slot is A`
-- Slot B → use folder `if current slot is B`
-- No slot → use folder `Legacy (No Slot)`
+- Slot A → open folder `if current slot is A`
+- Slot B → open folder `if current slot is B`
+- No slot → open folder `Legacy (No Slot)`
 
-Wrong slot folder = phone will not boot.
+Use only your slot folder. Wrong folder means phone will not boot.
 
-## 6. Flash, in order
+## Flash
 
-Run each script, wait for it to finish, then next.
+Run scripts in order. Wait for one to finish, then run next.
 
-1. **Disable VBMETA** — flashes blank vbmeta with verification off, so the phone accepts the GSI.
-2. **Reboot to FastbootD** — logical partitions can only be changed in fastbootd, not bootloader fastboot.
-3. **Erase System and Trash** — erases system and deletes product/system_ext and similar partitions to make space. This is the scary step. There is no undo except stock ROM.
-4. **Flash the system** — writes your `system.img`.
-5. **Ensure Active Slot** — makes sure the slot you flashed is the one that boots.
-6. **Reboot Recovery and Format** — format data in recovery. Skip this and you will likely bootloop.
+1. Disable VBMETA — phone will accept new system.
+2. Reboot to FastbootD — phone restarts in fastbootd mode.
+3. Erase System and Trash — old system deleted, space made for new one.
+4. Flash the system — your `system.img` gets flashed.
+5. Ensure Active Slot — correct slot set for booting.
+6. Reboot Recovery and Format — phone opens recovery. Format data there.
 
-First boot takes 3–10 minutes. Wait. Do not force restart early.
+Format is important. If you skip format, phone will stuck on logo.
 
-## 7. After boot, test in this order
+After format, reboot. First boot takes 5-10 minutes. Wait, don't force restart.
 
-1. SIM signal and mobile data
-2. Incoming call (VoLTE is the usual failure)
-3. Fingerprint
-4. Camera, flashlight, brightness
-5. Wi-Fi, Bluetooth, audio
-6. Charging
+## After boot, check
 
-Write down what works and what does not. That list helps if you ask for help.
+- Signal and mobile data
+- Incoming call
+- Fingerprint
+- Camera and flashlight
+- Wi-Fi, Bluetooth, sound
+- Charging
 
-## 8. If it does not boot
+## If it does not boot
 
-- Stuck on logo 10+ minutes → back to recovery, format data once more.
-- Still stuck → flash stock ROM. Do not keep flashing random vbmeta files.
-- Common causes: wrong slot, A-only GSI on A/B phone (or reverse), old security patch, skipped vbmeta step, skipped format.
+Wait full 10 minutes first.
 
-## 9. Going back to stock
+Still stuck? Go to recovery and format data one more time.
 
-Flash your full stock firmware the official way for your brand. After that, relock bootloader only if you are fully stock and you are sure. Never relock with mixed or modified partitions — that can brick the phone.
+Still stuck? Flash stock ROM. Don't flash random vbmeta or random files, that makes it worse.
 
-## Rules I follow
+Common mistakes: wrong slot, wrong GSI type, very old security patch image, format skipped, Platform-Tools files not copied.
 
-- One change at a time.
-- Screenshot errors before closing them.
-- Never run a script I have not read.
-- Stock ROM ready before first flash, always.
+## Go back to stock
+
+Flash full stock firmware in official way for your brand.
+
+Relock bootloader only when phone is fully stock. Never relock with GSI or mixed partitions. Phone can brick.
 
 ## Tested devices
 
