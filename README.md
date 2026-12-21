@@ -20,7 +20,7 @@ Video: https://youtu.be/__MrQOSnkiA
 - Windows PC
 - Platform-Tools (adb + fastboot) in the same folder as the scripts
 - USB drivers for your phone
-- A GSI image renamed to `system.img`
+- Any GSI / custom ROM system image, renamed to `system.img`
 
 ## Steps
 

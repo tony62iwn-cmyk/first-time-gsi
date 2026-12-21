@@ -30,7 +30,7 @@ If you cannot flash stock back, do not start.
 1. Download Platform-Tools from Google.
 2. Extract it. Put the scripts in the same folder, so `adb.exe` and `fastboot.exe` sit next to them.
 3. Install USB drivers for your phone.
-4. Put your GSI image in the `images` folder and rename it to `system.img`.
+4. The image can be any GSI or custom ROM system image — Pixel, LineageOS, NothingOS, HyperOS, any Treble GSI that matches your phone. Whatever its original name is, rename it to `system.img` and put it in the `images` folder.
 
 ## 4. Prepare phone
 
